@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B0C10">
+
+  <title>Никита Морозов — Flutter-разработчик</title>
+  <meta name="description" content="Резюме и портфолио Никиты Морозова, Flutter-разработчика из Санкт-Петербурга. Приложение Mango Balance, навыки, опыт и резюме в PDF.">
+  <meta name="author" content="Никита Морозов">
+  <meta name="keywords" content="Flutter, Dart, разработчик, резюме, портфолио, Санкт-Петербург, Mango Balance">
+
+  <!-- Превью при отправке ссылки в мессенджерах и соцсетях -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Никита Морозов — Flutter-разработчик">
+  <meta property="og:description" content="Резюме и портфолио: приложение Mango Balance, стек, опыт и резюме в PDF.">
+  <meta property="og:url" content="https://ymnavfka.github.io/">
+  <meta property="og:image" content="https://ymnavfka.github.io/icons/Icon-512.png">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="canonical" href="https://ymnavfka.github.io/">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="manifest" href="manifest.json">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Никита Морозов">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background-color: #0B0C10;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* Заставка, пока грузится Flutter. Убирается из index.html после
+       первого кадра приложения. */
+    #loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      background-color: #0B0C10;
+      color: #6E7482;
+      font-size: 14px;
+      transition: opacity 0.4s ease;
+      z-index: 10;
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #loader .spinner {
+      width: 34px;
+      height: 34px;
+      border: 2px solid rgba(255, 162, 58, 0.25);
+      border-top-color: #FFA23A;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="loader">
+    <div class="spinner"></div>
+    <div>Никита Морозов · портфолио</div>
+  </div>
+
+  <!-- Текст для поисковых роботов: Flutter рисует страницу на canvas,
+       поэтому базовое описание дублируется в разметке. -->
+  <noscript>
+    <h1>Никита Морозов — Flutter-разработчик</h1>
+    <p>
+      Резюме и портфолио. Санкт-Петербург. Основной проект — Mango Balance,
+      приложение для учёта личных финансов на Flutter.
+      Контакты: <a href="https://t.me/ymnavfka">Telegram</a>,
+      <a href="https://github.com/ymnavfka">GitHub</a>.
+      Для просмотра сайта включите JavaScript.
+    </p>
+  </noscript>
+
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var loader = document.getElementById('loader');
+      if (!loader) return;
+      loader.classList.add('hidden');
+      setTimeout(function () { loader.remove(); }, 450);
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

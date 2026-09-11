@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/layout.dart';
+import '../core/link.dart';
 import '../core/localization.dart';
 import '../core/theme.dart';
 import '../data/resume.dart';
@@ -50,15 +51,13 @@ class HeroSection extends StatelessWidget {
   }
 
   Widget _content(BuildContext context) {
-    final palette = context.palette;
-
     if (context.isMobile) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Reveal(child: _Portrait(size: 200)),
-          const SizedBox(height: 40),
           _Intro(onSeeProjects: onSeeProjects),
+          const SizedBox(height: 40),
+          const Reveal(child: _FeaturedProject()),
         ],
       );
     }
@@ -72,14 +71,7 @@ class HeroSection extends StatelessWidget {
           flex: 5,
           child: Reveal(
             delay: const Duration(milliseconds: 160),
-            child: _Portrait(
-              size: context.adaptive(
-                mobile: 220.0,
-                tablet: 280.0,
-                desktop: 360.0,
-              ),
-              glow: palette.glow,
-            ),
+            child: const _FeaturedProject(),
           ),
         ),
       ],
@@ -317,84 +309,54 @@ class _PulsingDotState extends State<_PulsingDot>
   }
 }
 
-/// Фотография в рамке с мягким свечением и подписью о городе.
-class _Portrait extends StatelessWidget {
-  const _Portrait({required this.size, this.glow});
-
-  final double size;
-  final Color? glow;
+/// Опубликованный проект на первом экране.
+class _FeaturedProject extends StatelessWidget {
+  const _FeaturedProject();
 
   @override
   Widget build(BuildContext context) {
+    final project = resume.projects.first;
+    final link = project.links.firstWhere((link) => link.isPrimary);
     final palette = context.palette;
-
-    return Align(
-      alignment: context.isMobile ? Alignment.centerLeft : Alignment.center,
-      child: SizedBox(
-        width: size,
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            AspectRatio(
-              aspectRatio: 1,
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(size * 0.09),
-                  gradient: palette.accentGradient,
-                  boxShadow: [
-                    BoxShadow(
-                      color: glow ?? palette.glow,
-                      blurRadius: 70,
-                      spreadRadius: 6,
-                    ),
-                  ],
-                ),
-                padding: const EdgeInsets.all(2),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(size * 0.085),
-                  child: Image.asset(
-                    resume.avatarAsset,
-                    fit: BoxFit.cover,
-                    alignment: Alignment.topCenter,
-                  ),
-                ),
-              ),
-            ),
-            Positioned(
-              left: -14,
-              bottom: -18,
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 10,
-                ),
-                decoration: BoxDecoration(
-                  color: palette.surface,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: palette.border),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.18),
-                      blurRadius: 24,
-                      offset: const Offset(0, 8),
-                    ),
-                  ],
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.place_outlined, size: 15, color: palette.accent),
-                    const SizedBox(width: 7),
-                    Text(
-                      context.t(resume.location),
-                      style: Theme.of(context).textTheme.labelMedium,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
+    final textTheme = Theme.of(context).textTheme;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(28),
+      decoration: BoxDecoration(
+        color: palette.surface,
+        borderRadius: BorderRadius.circular(28),
+        border: Border.all(color: palette.border),
+        boxShadow: [BoxShadow(color: palette.glow, blurRadius: 60)],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            context.t(const L('МОЙ ПРОЕКТ', 'MY PROJECT')),
+            style: textTheme.labelMedium?.copyWith(color: palette.accent),
+          ),
+          const SizedBox(height: 24),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(20),
+            child: Image.asset(project.iconAsset!, width: 88, height: 88),
+          ),
+          const SizedBox(height: 20),
+          Text(project.name, style: textTheme.headlineSmall),
+          const SizedBox(height: 10),
+          Text(context.t(project.tagline), style: textTheme.bodyLarge),
+          const SizedBox(height: 20),
+          Text('Dart / Flutter / SQLite', style: textTheme.labelLarge),
+          const SizedBox(height: 24),
+          AppButton(
+            label: context.t(link.label),
+            icon: link.icon,
+            expanded: true,
+            onPressed: () => openLink(link.url),
+          ),
+          const SizedBox(height: 20),
+          Text(context.t(resume.location), style: textTheme.bodySmall),
+        ],
       ),
     );
   }

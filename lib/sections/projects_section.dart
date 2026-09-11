@@ -56,7 +56,9 @@ class _ProjectCard extends StatelessWidget {
         children: [
           _Header(project: project),
           SizedBox(height: isMobile ? 24 : 30),
-          if (isMobile)
+          if (project.screenshots.isEmpty && project.stats.isEmpty)
+            _Details(project: project)
+          else if (isMobile)
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

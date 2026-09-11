@@ -220,21 +220,10 @@ class _LanguagesCard extends StatelessWidget {
                 Text(context.t(language.level), style: textTheme.bodySmall),
               ],
             ),
-            const SizedBox(height: 8),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(4),
-              child: TweenAnimationBuilder<double>(
-                tween: Tween(begin: 0, end: language.value),
-                duration: const Duration(milliseconds: 900),
-                curve: Curves.easeOutCubic,
-                builder: (context, value, _) => LinearProgressIndicator(
-                  value: value,
-                  minHeight: 6,
-                  backgroundColor: palette.background,
-                  valueColor: AlwaysStoppedAnimation(palette.accent),
-                ),
-              ),
-            ),
+            if (!language.description.isEmpty) ...[
+              const SizedBox(height: 8),
+              Text(context.t(language.description), style: textTheme.bodySmall),
+            ],
           ],
         ],
       ),
@@ -259,10 +248,10 @@ class _ResumeCta extends StatelessWidget {
           Text(
             context.t(
               const L(
-                'Один файл со всем, что есть на этой странице — удобно '
+                'Кратко о навыках, проекте и образовании — удобно '
                     'приложить к отклику.',
-                'A single file with everything on this page — easy to attach '
-                    'to an application.',
+                'A concise summary of skills, projects and education — ready '
+                    'to attach to an application.',
               ),
             ),
             style: textTheme.bodyMedium,

@@ -12,7 +12,6 @@ class Resume {
     required this.tagline,
     required this.location,
     required this.availability,
-    required this.avatarAsset,
     required this.about,
     required this.facts,
     required this.skillGroups,
@@ -32,7 +31,6 @@ class Resume {
 
   /// Статус поиска работы, показывается «плашкой» в шапке.
   final L availability;
-  final String avatarAsset;
 
   /// Абзацы блока «Обо мне».
   final List<L> about;
@@ -68,7 +66,7 @@ class SkillGroup {
 
   final L title;
   final IconData icon;
-  final List<String> skills;
+  final List<L> skills;
 }
 
 enum ProjectStatus {
@@ -116,7 +114,7 @@ class Project {
   final Color? accent;
 
   /// Пути к скриншотам в assets/images. Пока пусто — на сайте
-  /// показываются рамки-заглушки.
+  /// галерея скрыта.
   final List<String> screenshots;
   final List<ProjectStat> stats;
 }
@@ -188,14 +186,13 @@ class LanguageSkill {
   const LanguageSkill({
     required this.name,
     required this.level,
-    required this.value,
+    this.description = const L('', ''),
   });
 
   final L name;
   final L level;
 
-  /// От 0 до 1 — заполнение полоски уровня.
-  final double value;
+  final L description;
 }
 
 enum ContactKind { email, telegram, github, vk, phone, site }

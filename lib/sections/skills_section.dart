@@ -22,7 +22,7 @@ class SkillsSection extends StatelessWidget {
       subtitle: S.skillsSubtitle,
       background: context.palette.backgroundAlt,
       child: ResponsiveGrid(
-        columns: context.adaptive(mobile: 1, tablet: 2, desktop: 3),
+        columns: context.adaptive(mobile: 1, tablet: 2, desktop: 2),
         spacing: 16,
         runSpacing: 16,
         children: [
@@ -67,7 +67,10 @@ class _SkillCard extends StatelessWidget {
           Wrap(
             spacing: 8,
             runSpacing: 8,
-            children: [for (final skill in group.skills) TagChip(label: skill)],
+            children: [
+              for (final skill in group.skills)
+                TagChip(label: context.t(skill)),
+            ],
           ),
         ],
       ),

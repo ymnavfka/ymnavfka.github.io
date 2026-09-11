@@ -7,7 +7,7 @@ abstract final class S {
   static const navAbout = L('Обо мне', 'About');
   static const navSkills = L('Навыки', 'Skills');
   static const navProjects = L('Проекты', 'Projects');
-  static const navExperience = L('Опыт', 'Experience');
+  static const navExperience = L('Образование', 'Education');
   static const navContacts = L('Контакты', 'Contacts');
   static const menu = L('Меню', 'Menu');
   static const close = L('Закрыть', 'Close');
@@ -66,11 +66,8 @@ abstract final class S {
     'Screenshots coming here',
   );
 
-  static const experienceKicker = L('04 — Опыт', '04 — Experience');
-  static const experienceTitle = L(
-    'Опыт и образование',
-    'Experience & education',
-  );
+  static const experienceKicker = L('04 — Образование', '04 — Education');
+  static const experienceTitle = L('Образование', 'Education');
   static const languagesTitle = L('Языки', 'Languages');
 
   static const contactsKicker = L('05 — Контакты', '05 — Contacts');
@@ -92,10 +89,7 @@ abstract final class S {
   // Заголовки в PDF
   static const pdfProfile = L('О себе', 'Profile');
   static const pdfSkills = L('Навыки', 'Skills');
-  static const pdfExperience = L(
-    'Опыт и образование',
-    'Experience & education',
-  );
+  static const pdfExperience = L('Образование', 'Education');
   static const pdfProjects = L('Проекты', 'Projects');
   static const pdfLanguages = L('Языки', 'Languages');
   static const pdfContacts = L('Контакты', 'Contacts');

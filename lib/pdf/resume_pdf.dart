@@ -20,7 +20,6 @@ abstract final class ResumePdf {
   static pw.Font? _medium;
   static pw.Font? _semiBold;
   static pw.Font? _bold;
-  static Uint8List? _avatar;
 
   static Future<void> _loadAssets() async {
     if (_regular != null) return;
@@ -32,15 +31,6 @@ abstract final class ResumePdf {
     _medium = await font('Inter_500Medium');
     _semiBold = await font('Inter_600SemiBold');
     _bold = await font('Inter_700Bold');
-
-    try {
-      _avatar = (await rootBundle.load(
-        resume.avatarAsset,
-      )).buffer.asUint8List();
-    } catch (_) {
-      // Фото не обязательно — без него шапка PDF просто станет уже.
-      _avatar = null;
-    }
   }
 
   static Future<Uint8List> build(AppLocale locale) async {
@@ -84,11 +74,10 @@ abstract final class ResumePdf {
         ),
         build: (context) => [
           _header(tr),
-          pw.SizedBox(height: 20),
           ..._section(tr(S.pdfProfile), _profile(tr)),
           ..._section(tr(S.pdfSkills), _skills(tr)),
-          ..._section(tr(S.pdfExperience), _timeline(tr)),
           ..._section(tr(S.pdfProjects), _projects(tr)),
+          ..._section(tr(S.pdfExperience), _timeline(tr)),
           ..._section(tr(S.pdfLanguages), _languages(tr)),
         ],
       ),
@@ -112,28 +101,9 @@ abstract final class ResumePdf {
   );
 
   static pw.Widget _header(String Function(L) tr) {
-    final contacts = [
-      tr(resume.location),
-      ...resume.primaryContacts.map((c) => c.value),
-    ];
-
     return pw.Row(
       crossAxisAlignment: pw.CrossAxisAlignment.start,
       children: [
-        if (_avatar != null) ...[
-          pw.Container(
-            width: 74,
-            height: 74,
-            decoration: pw.BoxDecoration(
-              shape: pw.BoxShape.circle,
-              image: pw.DecorationImage(
-                image: pw.MemoryImage(_avatar!),
-                fit: pw.BoxFit.cover,
-              ),
-            ),
-          ),
-          pw.SizedBox(width: 18),
-        ],
         pw.Expanded(
           child: pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
@@ -149,8 +119,25 @@ abstract final class ResumePdf {
                 spacing: 10,
                 runSpacing: 3,
                 children: [
-                  for (final item in contacts)
-                    pw.Text(item, style: _style(_regular!, 9.5, _muted)),
+                  pw.Text(
+                    tr(resume.location),
+                    style: _style(_regular!, 9.5, _muted),
+                  ),
+                  for (final contact in resume.primaryContacts)
+                    pw.UrlLink(
+                      destination: contact.url,
+                      child: pw.Text(
+                        contact.value,
+                        style: _style(_regular!, 9.5, _muted),
+                      ),
+                    ),
+                  pw.UrlLink(
+                    destination: resume.siteUrl,
+                    child: pw.Text(
+                      resume.siteUrl,
+                      style: _style(_regular!, 9.5, _muted),
+                    ),
+                  ),
                 ],
               ),
             ],
@@ -178,41 +165,26 @@ abstract final class ResumePdf {
   ];
 
   static List<pw.Widget> _profile(String Function(L) tr) => [
-    for (final paragraph in resume.about)
-      pw.Padding(
-        padding: const pw.EdgeInsets.only(bottom: 6),
-        child: pw.Text(
-          tr(paragraph),
-          style: _style(_regular!, 10, _ink, height: 1.5),
-          textAlign: pw.TextAlign.justify,
-        ),
-      ),
+    pw.Text(tr(resume.tagline), style: _style(_regular!, 10, _ink)),
   ];
 
   static List<pw.Widget> _skills(String Function(L) tr) => [
     for (final group in resume.skillGroups)
       pw.Padding(
         padding: const pw.EdgeInsets.only(bottom: 5),
-        child: pw.Row(
-          crossAxisAlignment: pw.CrossAxisAlignment.start,
-          children: [
-            pw.SizedBox(
-              width: 150,
-              child: pw.Padding(
-                padding: const pw.EdgeInsets.only(right: 10),
-                child: pw.Text(
-                  tr(group.title),
-                  style: _style(_semiBold!, 10, _ink),
-                ),
+        child: pw.RichText(
+          text: pw.TextSpan(
+            children: [
+              pw.TextSpan(
+                text: '${tr(group.title)}: ',
+                style: _style(_semiBold!, 10, _ink),
               ),
-            ),
-            pw.Expanded(
-              child: pw.Text(
-                group.skills.join(' · '),
-                style: _style(_regular!, 10, _muted, height: 1.45),
+              pw.TextSpan(
+                text: group.skills.map(tr).join(', '),
+                style: _style(_regular!, 10, _ink),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
   ];
@@ -276,7 +248,7 @@ abstract final class ResumePdf {
             ),
             pw.SizedBox(height: 3),
             pw.Text(
-              tr(project.description),
+              tr(project.tagline),
               style: _style(_regular!, 9.5, _muted, height: 1.45),
             ),
             pw.SizedBox(height: 5),
@@ -302,17 +274,24 @@ abstract final class ResumePdf {
   ];
 
   static List<pw.Widget> _languages(String Function(L) tr) => [
-    pw.Wrap(
-      spacing: 24,
-      runSpacing: 4,
-      children: [
-        for (final language in resume.languages)
-          pw.Text(
-            '${tr(language.name)} — ${tr(language.level)}',
-            style: _style(_regular!, 10, _ink),
-          ),
-      ],
-    ),
+    for (final language in resume.languages)
+      pw.Padding(
+        padding: const pw.EdgeInsets.only(bottom: 5),
+        child: pw.Column(
+          crossAxisAlignment: pw.CrossAxisAlignment.start,
+          children: [
+            pw.Text(
+              '${tr(language.name)} — ${tr(language.level)}',
+              style: _style(_regular!, 10, _ink),
+            ),
+            if (!language.description.isEmpty)
+              pw.Text(
+                tr(language.description),
+                style: _style(_regular!, 9.5, _muted),
+              ),
+          ],
+        ),
+      ),
   ];
 
   static pw.Widget _bullet(String text) => pw.Padding(

@@ -13,49 +13,40 @@ const resume = Resume(
   name: L('Никита Морозов', 'Nikita Morozov'),
   role: L('Flutter-разработчик', 'Flutter Developer'),
   tagline: L(
-    'Делаю кроссплатформенные мобильные приложения: от архитектуры и базы '
-        'данных до публикации в сторе. Люблю аккуратный код, понятные '
-        'интерфейсы и задачи, которые доводятся до релиза.',
-    'I build cross-platform mobile apps — from architecture and local '
-        'database to store release. I care about clean code, clear interfaces '
-        'and shipping things all the way to production.',
+    'Разрабатываю мобильные приложения на Dart и Flutter. '
+        'Самостоятельно создал Mango Balance — приложение для учёта финансов, '
+        'опубликованное в RuStore. Ищу позицию junior Flutter-разработчика.',
+    'I build mobile apps with Dart and Flutter. I independently built '
+        'Mango Balance, a personal finance app published on RuStore. '
+        'Looking for a junior Flutter developer role.',
   ),
   location: L('Санкт-Петербург, Россия', 'Saint Petersburg, Russia'),
   availability: L(
     'Открыт к предложениям и стажировкам',
     'Open to junior roles and internships',
   ),
-  avatarAsset: 'assets/images/avatar.jpg',
   // TODO: замени на свой домен, если появится собственный.
   siteUrl: 'https://ymnavfka.github.io',
 
   about: [
     L(
-      'Привет! Я начинающий разработчик из Санкт-Петербурга. Учусь в '
-          'Политехническом колледже городского хозяйства по специальности '
-          '«Программист-техник» и параллельно разрабатываю собственные '
-          'приложения на Flutter.',
-      'Hi! I am an entry-level developer from Saint Petersburg. I study at '
-          'the Polytechnic College of Urban Economy (software engineering) '
-          'and build my own Flutter apps alongside.',
+      'Я Flutter-разработчик из Санкт-Петербурга. В 2026 году окончил '
+          'Санкт-Петербургский политехнический университет Петра Великого '
+          'по направлению «Программная инженерия». Основной язык — Dart.',
+      'I am a Flutter developer based in Saint Petersburg. In 2026, '
+          'I graduated from Peter the Great St. Petersburg Polytechnic '
+          'University with a bachelor’s degree in Software Engineering. '
+          'My primary language is Dart.',
     ),
     L(
-      'Мой основной проект — Mango Balance: приложение для учёта личных '
-          'финансов, которое я спроектировал, написал и довёл до публикации '
-          'сам. Там больше 100 файлов исходников, слоистая архитектура, '
-          'локальная база на SQLite, графики, бюджеты и экспорт данных.',
-      'My main project is Mango Balance — a personal finance app that I '
-          'designed, built and shipped end to end: 100+ source files, a '
-          'layered architecture, a local SQLite database, charts, budgets '
-          'and data export.',
-    ),
-    L(
-      'Мне важно, чтобы код было легко читать через полгода: разделяю слои, '
-          'держу бизнес-логику отдельно от UI, пишу понятные коммиты. Ищу '
-          'команду, где смогу быстро расти и брать на себя реальные задачи.',
-      'I want code that still makes sense half a year later: separated '
-          'layers, business logic kept out of the UI, readable commits. '
-          'Looking for a team where I can grow fast and own real tasks.',
+      'Мой основной проект — Mango Balance, опубликованный в RuStore. '
+          'Самостоятельно разработал приложение: от архитектуры и локальной '
+          'базы данных до интерфейса и выпуска. Оно помогает вести счета, '
+          'планировать бюджеты и анализировать расходы без подключения к сети.',
+      'My main project is Mango Balance, published on RuStore. I built it '
+          'independently, from architecture and a local database to the UI and '
+          'release. It helps users manage accounts, plan budgets and analyze '
+          'spending offline.',
     ),
   ],
 
@@ -68,8 +59,7 @@ const resume = Resume(
     Fact(
       icon: Icons.school_outlined,
       label: L('Образование', 'Education'),
-      // TODO: поставь свой год выпуска.
-      value: L('ПКГХ, «Программист-техник», 2026', 'Polytechnic College, 2026'),
+      value: L('СПбПУ, бакалавр, 2026', 'SPbPU, bachelor’s degree, 2026'),
     ),
     Fact(
       icon: Icons.code_rounded,
@@ -88,64 +78,46 @@ const resume = Resume(
       icon: Icons.phone_iphone_rounded,
       title: L('Мобильная разработка', 'Mobile development'),
       skills: [
-        'Flutter',
-        'Dart',
-        'Material 3',
-        'Адаптивная вёрстка',
-        'Анимации',
-        'Локальные уведомления',
+        L('Dart', 'Dart'),
+        L('Flutter', 'Flutter'),
+        L('Material 3', 'Material 3'),
+        L('Адаптивная вёрстка', 'Responsive layouts'),
+        L('Анимации', 'Animations'),
+        L('Локальные уведомления', 'Local notifications'),
       ],
     ),
     SkillGroup(
       icon: Icons.architecture_rounded,
       title: L('Архитектура и состояние', 'Architecture & state'),
       skills: [
-        'Clean Architecture',
-        'BLoC / Cubit',
-        'GetIt (DI)',
-        'SOLID',
-        'Repository pattern',
-        'Реактивные стримы',
+        L('Clean Architecture', 'Clean Architecture'),
+        L('BLoC / Cubit', 'BLoC / Cubit'),
+        L('GetIt (DI)', 'GetIt (DI)'),
+        L('SOLID', 'SOLID'),
+        L('Repository pattern', 'Repository pattern'),
+        L('Реактивные стримы', 'Reactive streams'),
       ],
     ),
     SkillGroup(
       icon: Icons.storage_rounded,
       title: L('Данные', 'Data'),
       skills: [
-        'SQLite',
-        'Drift',
-        'Миграции БД',
-        'SharedPreferences',
-        'XLSX импорт/экспорт',
-        'SQL',
+        L('SQLite', 'SQLite'),
+        L('Drift', 'Drift'),
+        L('Миграции БД', 'Database migrations'),
+        L('SharedPreferences', 'SharedPreferences'),
+        L('XLSX импорт/экспорт', 'XLSX import/export'),
+        L('SQL', 'SQL'),
       ],
-    ),
-    SkillGroup(
-      icon: Icons.terminal_rounded,
-      title: L('Языки программирования', 'Languages'),
-      // TODO: убери лишнее и добавь то, чем реально пользуешься.
-      skills: ['Dart', 'C++', 'C#', 'Python', 'SQL'],
     ),
     SkillGroup(
       icon: Icons.handyman_outlined,
       title: L('Инструменты', 'Tools'),
       skills: [
-        'Git / GitHub',
-        'GitHub Actions',
-        'Android Studio',
-        'VS Code',
-        'Figma',
-        'Linux',
-      ],
-    ),
-    SkillGroup(
-      icon: Icons.insights_rounded,
-      title: L('Дополнительно', 'Also'),
-      skills: [
-        'fl_chart',
-        'Публикация в RuStore',
-        'Работа с файлами',
-        'Технические тексты',
+        L('Git / GitHub', 'Git / GitHub'),
+        L('GitHub Actions', 'GitHub Actions'),
+        L('VS Code', 'VS Code'),
+        L('Linux', 'Linux'),
       ],
     ),
   ],
@@ -156,7 +128,7 @@ const resume = Resume(
       year: '2025',
       accent: Color(0xFFFFA23A),
       iconAsset: 'assets/images/mango_icon.png',
-      status: ProjectStatus.moderation,
+      status: ProjectStatus.published,
       tagline: L(
         'Приложение для учёта личных финансов, которое работает полностью '
             'офлайн',
@@ -174,13 +146,13 @@ const resume = Resume(
       ),
       highlights: [
         L(
-          'Несколько изолированных финансовых профилей с мгновенным '
+          'Реализовал изолированные финансовые профили с мгновенным '
               'переключением',
-          'Multiple isolated finance profiles with instant switching',
+          'Implemented isolated finance profiles with instant switching',
         ),
         L(
-          'Бюджеты на неделю, месяц и год с прогрессом по категориям',
-          'Weekly, monthly and yearly budgets with per-category progress',
+          'Добавил бюджеты на неделю, месяц и год с прогрессом по категориям',
+          'Built weekly, monthly and yearly budgets with per-category progress',
         ),
         L(
           'Интерактивные графики: круговая диаграмма трат и динамика по '
@@ -213,118 +185,65 @@ const resume = Resume(
         'excel',
         'flutter_local_notifications',
       ],
-      stats: [
-        ProjectStat(value: '100+', label: L('файлов кода', 'source files')),
-        ProjectStat(
-          value: '4',
-          label: L('слоя архитектуры', 'architecture layers'),
-        ),
-        ProjectStat(value: '100%', label: L('офлайн', 'offline')),
-      ],
       links: [
         ProjectLink(
-          // TODO: как только приложение пройдёт модерацию — вставь ссылку
-          // в `url` и поменяй `enabled` на true, а статус проекта выше
-          // на ProjectStatus.published.
           label: L('Скачать в RuStore', 'Get it on RuStore'),
-          url: '',
+          url:
+              'https://www.rustore.ru/catalog/app/io.github.ymnavfka.mangobalance',
           icon: Icons.download_rounded,
           isPrimary: true,
-          enabled: false,
-          disabledHint: L(
-            'Приложение сейчас на модерации в RuStore — ссылка появится '
-                'сразу после публикации',
-            'The app is currently in review at RuStore — the link will '
-                'appear right after it goes live',
-          ),
         ),
         ProjectLink(
           label: L('Исходный код', 'Source code'),
-          // TODO: проверь, что репозиторий публичный и ссылка верная.
           url: 'https://github.com/ymnavfka/mango_balance',
           icon: Icons.code_rounded,
         ),
       ],
       // TODO: положи скриншоты в assets/images и перечисли их здесь,
       // например: ['assets/images/mango_1.png', 'assets/images/mango_2.png'].
-      // Пока список пустой, на сайте показываются рамки-заглушки.
+      // Пустой список скрывает галерею на сайте.
       screenshots: [],
     ),
   ],
 
   timeline: [
     TimelineEntry(
-      kind: TimelineKind.project,
-      period: L('2025 — настоящее время', '2025 — present'),
+      kind: TimelineKind.education,
+      period: L('2022 — 2026', '2022 — 2026'),
       title: L(
-        'Mango Balance — собственный проект',
-        'Mango Balance — own product',
+        'Бакалавр, 09.03.04 «Программная инженерия»',
+        'Bachelor’s degree in Software Engineering (09.03.04)',
       ),
-      org: L('Личный проект', 'Personal project'),
-      isCurrent: true,
-      description: L(
-        'Спроектировал и написал приложение в одиночку: от идеи и схемы '
-            'базы данных до сборки релиза и подачи в стор.',
-        'Designed and built the app solo: from the idea and database schema '
-            'to the release build and store submission.',
+      org: L(
+        'Санкт-Петербургский политехнический университет Петра Великого',
+        'Peter the Great St. Petersburg Polytechnic University',
       ),
-      bullets: [
-        L(
-          'Спроектировал схему БД и настроил версионные миграции',
-          'Designed the database schema and set up versioned migrations',
-        ),
-        L(
-          'Разделил код на слои data / domain / presentation',
-          'Split the code into data / domain / presentation layers',
-        ),
-        L(
-          'Написал техническую документацию по проекту на 20+ разделов',
-          'Wrote 20+ sections of technical documentation for the project',
-        ),
-      ],
+      description: L('', ''),
     ),
     TimelineEntry(
       kind: TimelineKind.education,
-      // TODO: поставь свои годы обучения.
-      period: L('2022 — 2026', '2022 — 2026'),
-      title: L('Программист-техник', 'Software engineering'),
+      period: L('2018 — 2022', '2018 — 2022'),
+      title: L(
+        'Среднее профессиональное образование',
+        'Secondary vocational education',
+      ),
       org: L(
         'Политехнический колледж городского хозяйства, Санкт-Петербург',
         'Polytechnic College of Urban Economy, Saint Petersburg',
       ),
-      description: L(
-        'Основы алгоритмов и структур данных, ООП, базы данных, '
-            'программирование на C++ и C#.',
-        'Algorithms and data structures, OOP, databases, C++ and C# '
-            'programming.',
-      ),
-    ),
-    // TODO: если была производственная практика или подработка — опиши здесь.
-    TimelineEntry(
-      kind: TimelineKind.work,
-      period: L('2025', '2025'),
-      title: L('Производственная практика', 'Internship'),
-      org: L('Название организации', 'Company name'),
-      description: L(
-        'Коротко опиши, чем занимался: какие задачи решал, каким стеком '
-            'пользовался и что получилось в результате.',
-        'Briefly describe what you worked on: the tasks, the stack you used '
-            'and the outcome.',
-      ),
+      description: L('', ''),
     ),
   ],
 
   languages: [
+    LanguageSkill(name: L('Русский', 'Russian'), level: L('Родной', 'Native')),
     LanguageSkill(
-      name: L('Русский', 'Russian'),
-      level: L('Родной', 'Native'),
-      value: 1,
-    ),
-    LanguageSkill(
-      // TODO: поправь уровень английского.
       name: L('Английский', 'English'),
-      level: L('B1 — читаю документацию', 'B1 — reading documentation'),
-      value: 0.55,
+      level: L('B1 — по тесту', 'B1 — tested level'),
+      description: L(
+        'Свободно понимаю письменную и устную речь; разговорный английский требует практики.',
+        'Comfortable understanding written and spoken English; speaking needs practice.',
+      ),
     ),
   ],
 
@@ -332,9 +251,8 @@ const resume = Resume(
     ContactLink(
       kind: ContactKind.email,
       label: L('Почта', 'Email'),
-      // TODO: обязательно замени на свою рабочую почту.
-      value: 'nikita.morozov@example.com',
-      url: 'mailto:nikita.morozov@example.com',
+      value: 'morozov.nikita.job@gmail.com',
+      url: 'mailto:morozov.nikita.job@gmail.com',
       icon: Icons.alternate_email_rounded,
     ),
     ContactLink(
@@ -350,14 +268,6 @@ const resume = Resume(
       value: 'github.com/ymnavfka',
       url: 'https://github.com/ymnavfka',
       svgAsset: 'assets/icons/github.svg',
-    ),
-    ContactLink(
-      kind: ContactKind.vk,
-      label: L('ВКонтакте', 'VK'),
-      value: 'vk.com/nikitosic',
-      url: 'https://vk.com/nikitosic',
-      svgAsset: 'assets/icons/vk.svg',
-      showInResume: false,
     ),
   ],
 );

@@ -1,4 +1,3 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import 'core/settings.dart';
@@ -26,24 +25,10 @@ class PortfolioApp extends StatelessWidget {
             theme: AppTheme.light(),
             darkTheme: AppTheme.dark(),
             themeMode: settings.themeMode,
-            scrollBehavior: const _WebScrollBehavior(),
-            home: const HomePage(),
+            home: const SelectionArea(child: HomePage()),
           );
         },
       ),
     );
   }
-}
-
-/// В вебе страницу листают и мышью, и трекпадом, и пальцем.
-class _WebScrollBehavior extends MaterialScrollBehavior {
-  const _WebScrollBehavior();
-
-  @override
-  Set<PointerDeviceKind> get dragDevices => const {
-    PointerDeviceKind.touch,
-    PointerDeviceKind.mouse,
-    PointerDeviceKind.trackpad,
-    PointerDeviceKind.stylus,
-  };
 }

@@ -15,15 +15,15 @@ const resume = Resume(
   tagline: L(
     'Разрабатываю мобильные приложения на Dart и Flutter. '
         'Самостоятельно создал Mango Balance — приложение для учёта финансов, '
-        'опубликованное в RuStore. Ищу позицию junior Flutter-разработчика.',
+        'опубликованное в RuStore. Ищу позицию Flutter-разработчика.',
     'I build mobile apps with Dart and Flutter. I independently built '
         'Mango Balance, a personal finance app published on RuStore. '
-        'Looking for a junior Flutter developer role.',
+        'Looking for a Flutter developer role.',
   ),
   location: L('Санкт-Петербург, Россия', 'Saint Petersburg, Russia'),
   availability: L(
-    'Открыт к предложениям и стажировкам',
-    'Open to junior roles and internships',
+    'Открыт ко всем предложениям',
+    'Open to any roles',
   ),
   // TODO: замени на свой домен, если появится собственный.
   siteUrl: 'https://ymnavfka.github.io',
@@ -239,11 +239,7 @@ const resume = Resume(
     LanguageSkill(name: L('Русский', 'Russian'), level: L('Родной', 'Native')),
     LanguageSkill(
       name: L('Английский', 'English'),
-      level: L('B1 — по тесту', 'B1 — tested level'),
-      description: L(
-        'Свободно понимаю письменную и устную речь; разговорный английский требует практики.',
-        'Comfortable understanding written and spoken English; speaking needs practice.',
-      ),
+      level: L('B2', 'B2'),
     ),
   ],
 
@@ -258,8 +254,8 @@ const resume = Resume(
     ContactLink(
       kind: ContactKind.telegram,
       label: L('Телеграм', 'Telegram'),
-      value: '@ymnavfka',
-      url: 'https://t.me/ymnavfka',
+      value: '@morozov_nikita_job',
+      url: 'https://t.me/morozov_nikita_job',
       svgAsset: 'assets/icons/telegram.svg',
     ),
     ContactLink(

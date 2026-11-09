@@ -73,9 +73,9 @@ abstract final class S {
   static const contactsKicker = L('05 — Контакты', '05 — Contacts');
   static const contactsTitle = L('Давайте поговорим', 'Let us talk');
   static const contactsSubtitle = L(
-    'Открыт к предложениям, стажировкам и интересным задачам. '
+    'Открыт ко всем предложениям, стажировкам и интересным задачам. '
         'Отвечаю быстро — удобнее всего в телеграме.',
-    'Open to junior roles, internships and interesting problems. '
+    'Open to any roles, internships and interesting problems. '
         'I reply quickly — Telegram works best.',
   );
 

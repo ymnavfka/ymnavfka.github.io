@@ -157,13 +157,37 @@ class _Intro extends StatelessWidget {
         const SizedBox(height: 26),
         Reveal(
           delay: const Duration(milliseconds: 80),
-          child: Text(
-            context.t(resume.name),
-            style:
-                (isMobile
-                        ? textTheme.displayMedium?.copyWith(fontSize: 40)
-                        : textTheme.displayLarge)
-                    ?.copyWith(color: palette.textPrimary),
+          child: Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 12,
+            runSpacing: 8,
+            children: [
+              Text(
+                context.t(resume.name),
+                style:
+                    (isMobile
+                            ? textTheme.displayMedium?.copyWith(fontSize: 40)
+                            : textTheme.displayLarge)
+                        ?.copyWith(color: palette.textPrimary),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 6,
+                ),
+                decoration: BoxDecoration(
+                  color: palette.surface,
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: palette.border),
+                ),
+                child: Text(
+                  context.t(resume.birthYear),
+                  style: textTheme.labelLarge?.copyWith(
+                    color: palette.textMuted,
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
         const SizedBox(height: 12),

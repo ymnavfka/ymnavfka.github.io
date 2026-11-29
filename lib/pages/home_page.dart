@@ -101,10 +101,10 @@ class _HomePageState extends State<HomePage> {
     }
 
     final navItems = [
-      NavItem(label: S.navAbout, onTap: () => _scrollTo(_sectionKeys[0])),
-      NavItem(label: S.navSkills, onTap: () => _scrollTo(_sectionKeys[1])),
-      NavItem(label: S.navProjects, onTap: () => _scrollTo(_sectionKeys[2])),
-      NavItem(label: S.navExperience, onTap: () => _scrollTo(_sectionKeys[3])),
+      NavItem(label: S.navExperience, onTap: () => _scrollTo(_sectionKeys[0])),
+      NavItem(label: S.navAbout, onTap: () => _scrollTo(_sectionKeys[1])),
+      NavItem(label: S.navSkills, onTap: () => _scrollTo(_sectionKeys[2])),
+      NavItem(label: S.navProjects, onTap: () => _scrollTo(_sectionKeys[3])),
       NavItem(label: S.navContacts, onTap: () => _scrollTo(_sectionKeys[4])),
     ];
 
@@ -121,12 +121,12 @@ class _HomePageState extends State<HomePage> {
                 child: Column(
                   children: [
                     HeroSection(
-                      onSeeProjects: () => _scrollTo(_sectionKeys[2]),
+                      onSeeProjects: () => _scrollTo(_sectionKeys[3]),
                     ),
-                    AboutSection(key: _sectionKeys[0]),
-                    SkillsSection(key: _sectionKeys[1]),
-                    ProjectsSection(key: _sectionKeys[2]),
-                    ExperienceSection(key: _sectionKeys[3]),
+                    ExperienceSection(key: _sectionKeys[0]),
+                    AboutSection(key: _sectionKeys[1]),
+                    SkillsSection(key: _sectionKeys[2]),
+                    ProjectsSection(key: _sectionKeys[3]),
                     ContactSection(key: _sectionKeys[4]),
                     SiteFooter(onBackToTop: _scrollToTop),
                   ],

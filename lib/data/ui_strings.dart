@@ -37,13 +37,13 @@ abstract final class S {
   );
 
   // Секции
-  static const aboutKicker = L('01 — Обо мне', '01 — About');
+  static const aboutKicker = L('02 — Обо мне', '02 — About');
   static const aboutTitle = L(
     'Кто я и чем занимаюсь',
     'Who I am and what I do',
   );
 
-  static const skillsKicker = L('02 — Навыки', '02 — Skills');
+  static const skillsKicker = L('03 — Навыки', '03 — Skills');
   static const skillsTitle = L(
     'Технологии, с которыми работаю',
     'Technologies I work with',
@@ -53,7 +53,7 @@ abstract final class S {
     'Flutter and Dart are my main stack. The rest I pick up as tasks require.',
   );
 
-  static const projectsKicker = L('03 — Проекты', '03 — Projects');
+  static const projectsKicker = L('04 — Проекты', '04 — Projects');
   static const projectsTitle = L('Что я сделал', 'What I have built');
   static const projectsSubtitle = L(
     'Проекты, доведённые до работающего продукта, а не до папки с черновиками.',
@@ -67,8 +67,8 @@ abstract final class S {
   );
 
   static const experienceKicker = L(
-    '04 — Образование и служба',
-    '04 — Education & Military Service',
+    '01 — Образование и служба',
+    '01 — Education & Military Service',
   );
   static const experienceTitle = L(
     'Образование и служба',

@@ -121,12 +121,10 @@ class _Logo extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.palette;
     final name = context.t(resume.name);
-    final initials = name
-        .split(' ')
-        .where((part) => part.isNotEmpty)
-        .take(2)
-        .map((part) => part[0])
-        .join();
+    final nameParts = name.split(' ').where((part) => part.isNotEmpty).toList();
+    final initials = nameParts.isEmpty
+        ? ''
+        : '${nameParts.first[0]}${nameParts.last[0]}';
 
     return HoverBuilder(
       onTap: onTap,

@@ -10,7 +10,8 @@ import 'resume_model.dart';
 ///
 /// Места, которые точно стоит проверить, помечены комментарием `TODO:`.
 const resume = Resume(
-  name: L('Никита Морозов', 'Nikita Morozov'),
+  name: L('Никита Дмитриевич Морозов', 'Nikita Dmitrievich Morozov'),
+  birthYear: L('2002 г.р.', 'Born 2002'),
   role: L('Flutter-разработчик', 'Flutter Developer'),
   tagline: L(
     'Разрабатываю мобильные приложения на Dart и Flutter. '
@@ -218,7 +219,15 @@ const resume = Resume(
         'Санкт-Петербургский политехнический университет Петра Великого',
         'Peter the Great St. Petersburg Polytechnic University',
       ),
-      description: L('', ''),
+      description: L(
+        'Тема дипломной работы:\n'
+            'ПРОГРАММНАЯ РЕАЛИЗАЦИЯ СИСТЕМЫ ПРОГНОЗИРОВАНИЯ ГИПОГЛИКЕМИИ\n'
+            'НА ОСНОВЕ ИСКУССТВЕННОГО ИНТЕЛЛЕКТА ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ',
+        'Thesis:\n'
+            'SOFTWARE IMPLEMENTATION OF A HYPOGLYCEMIA PREDICTION SYSTEM\n'
+            'BASED ON ARTIFICIAL INTELLIGENCE FOR MOBILE DEVICES',
+      ),
+      emphasizeDescription: true,
     ),
     TimelineEntry(
       kind: TimelineKind.service,

@@ -74,11 +74,11 @@ abstract final class ResumePdf {
         ),
         build: (context) => [
           _header(tr),
+          ..._section(tr(S.pdfExperience), _timeline(tr)),
+          ..._section(tr(S.pdfLanguages), _languages(tr)),
           ..._section(tr(S.pdfProfile), _profile(tr)),
           ..._section(tr(S.pdfSkills), _skills(tr)),
           ..._section(tr(S.pdfProjects), _projects(tr)),
-          ..._section(tr(S.pdfExperience), _timeline(tr)),
-          ..._section(tr(S.pdfLanguages), _languages(tr)),
         ],
       ),
     );
@@ -108,9 +108,21 @@ abstract final class ResumePdf {
           child: pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
-              pw.Text(
-                tr(resume.name),
-                style: _style(_bold!, 23, _ink, height: 1.1),
+              pw.Row(
+                crossAxisAlignment: pw.CrossAxisAlignment.center,
+                children: [
+                  pw.Flexible(
+                    child: pw.Text(
+                      tr(resume.name),
+                      style: _style(_bold!, 23, _ink, height: 1.1),
+                    ),
+                  ),
+                  pw.SizedBox(width: 8),
+                  pw.Text(
+                    tr(resume.birthYear),
+                    style: _style(_regular!, 9.5, _muted),
+                  ),
+                ],
               ),
               pw.SizedBox(height: 4),
               pw.Text(tr(resume.role), style: _style(_medium!, 12.5, _accent)),
@@ -215,7 +227,12 @@ abstract final class ResumePdf {
               pw.SizedBox(height: 4),
               pw.Text(
                 tr(entry.description),
-                style: _style(_regular!, 9.5, _muted, height: 1.45),
+                style: _style(
+                  entry.emphasizeDescription ? _semiBold! : _regular!,
+                  9.5,
+                  entry.emphasizeDescription ? _ink : _muted,
+                  height: 1.45,
+                ),
               ),
             ],
             if (entry.bullets.isNotEmpty) pw.SizedBox(height: 4),

@@ -8,6 +8,7 @@ import '../core/localization.dart';
 class Resume {
   const Resume({
     required this.name,
+    required this.birthYear,
     required this.role,
     required this.tagline,
     required this.location,
@@ -23,6 +24,7 @@ class Resume {
   });
 
   final L name;
+  final L birthYear;
   final L role;
 
   /// Одно-два предложения под именем в шапке.
@@ -171,6 +173,7 @@ class TimelineEntry {
     this.description = const L('', ''),
     this.bullets = const [],
     this.isCurrent = false,
+    this.emphasizeDescription = false,
   });
 
   final L period;
@@ -180,6 +183,7 @@ class TimelineEntry {
   final L description;
   final List<L> bullets;
   final bool isCurrent;
+  final bool emphasizeDescription;
 }
 
 @immutable

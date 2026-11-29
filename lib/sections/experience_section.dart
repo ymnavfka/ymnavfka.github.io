@@ -149,7 +149,14 @@ class _TimelineTile extends StatelessWidget {
                     const SizedBox(height: 10),
                     Text(
                       context.t(entry.description),
-                      style: textTheme.bodyMedium,
+                      style: textTheme.bodyMedium?.copyWith(
+                        color: entry.emphasizeDescription
+                            ? palette.textPrimary
+                            : null,
+                        fontWeight: entry.emphasizeDescription
+                            ? FontWeight.w600
+                            : null,
+                      ),
                     ),
                   ],
                   if (entry.bullets.isNotEmpty) const SizedBox(height: 12),

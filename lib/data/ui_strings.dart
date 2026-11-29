@@ -66,8 +66,14 @@ abstract final class S {
     'Screenshots coming here',
   );
 
-  static const experienceKicker = L('04 — Образование', '04 — Education');
-  static const experienceTitle = L('Образование', 'Education');
+  static const experienceKicker = L(
+    '04 — Образование и служба',
+    '04 — Education & Military Service',
+  );
+  static const experienceTitle = L(
+    'Образование и служба',
+    'Education & Military Service',
+  );
   static const languagesTitle = L('Языки', 'Languages');
 
   static const contactsKicker = L('05 — Контакты', '05 — Contacts');
@@ -89,7 +95,10 @@ abstract final class S {
   // Заголовки в PDF
   static const pdfProfile = L('О себе', 'Profile');
   static const pdfSkills = L('Навыки', 'Skills');
-  static const pdfExperience = L('Образование', 'Education');
+  static const pdfExperience = L(
+    'Образование и служба',
+    'Education & Military Service',
+  );
   static const pdfProjects = L('Проекты', 'Projects');
   static const pdfLanguages = L('Языки', 'Languages');
   static const pdfContacts = L('Контакты', 'Contacts');

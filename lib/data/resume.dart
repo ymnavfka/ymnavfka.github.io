@@ -221,6 +221,12 @@ const resume = Resume(
       description: L('', ''),
     ),
     TimelineEntry(
+      kind: TimelineKind.service,
+      period: L('2022 — 2023', '2022 — 2023'),
+      title: L('Срочная военная служба', 'Mandatory military service'),
+      org: L('', ''),
+    ),
+    TimelineEntry(
       kind: TimelineKind.education,
       period: L('2018 — 2022', '2018 — 2022'),
       title: L(

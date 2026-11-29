@@ -138,12 +138,13 @@ class _TimelineTile extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(context.t(entry.title), style: textTheme.titleLarge),
                   const SizedBox(height: 4),
-                  Text(
-                    context.t(entry.org),
-                    style: textTheme.titleSmall?.copyWith(
-                      color: palette.accent,
+                  if (!entry.org.isEmpty)
+                    Text(
+                      context.t(entry.org),
+                      style: textTheme.titleSmall?.copyWith(
+                        color: palette.accent,
+                      ),
                     ),
-                  ),
                   if (!entry.description.isEmpty) ...[
                     const SizedBox(height: 10),
                     Text(
@@ -248,9 +249,10 @@ class _ResumeCta extends StatelessWidget {
           Text(
             context.t(
               const L(
-                'Кратко о навыках, проекте и образовании — удобно '
+                'Кратко о навыках, проекте, образовании и службе — удобно '
                     'приложить к отклику.',
-                'A concise summary of skills, projects and education — ready '
+                'A concise summary of skills, projects, education and military '
+                    'service — ready '
                     'to attach to an application.',
               ),
             ),

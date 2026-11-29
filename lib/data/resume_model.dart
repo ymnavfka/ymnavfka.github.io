@@ -152,6 +152,7 @@ class ProjectLink {
 enum TimelineKind {
   work(L('Работа', 'Work'), Icons.work_outline_rounded),
   education(L('Образование', 'Education'), Icons.school_outlined),
+  service(L('Срочная служба', 'Military service'), Icons.shield_outlined),
   project(L('Проект', 'Project'), Icons.rocket_launch_outlined);
 
   const TimelineKind(this.label, this.icon);

@@ -209,7 +209,8 @@ abstract final class ResumePdf {
               ],
             ),
             pw.SizedBox(height: 2),
-            pw.Text(tr(entry.org), style: _style(_regular!, 9.5, _accent)),
+            if (!entry.org.isEmpty)
+              pw.Text(tr(entry.org), style: _style(_regular!, 9.5, _accent)),
             if (!entry.description.isEmpty) ...[
               pw.SizedBox(height: 4),
               pw.Text(
